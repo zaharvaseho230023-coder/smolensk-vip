@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🎀 VIP Ticket: Смоленск 💸</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://jsdelivr.net"></script>
+<style>
+  :root {
+    --pink-dark: #ff1493;
+    --pink-main: #ff69b4;
+    --pink-light: #ffc0cb;
+    --card: #fff9fb;
+    --text: #2b1922;
+    --muted: #8c5e73;
+    --money: #2e8b57;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ff758c 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    padding: 16px;
+    color: var(--text);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .bg-pattern {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .floater {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.75;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 4px 6px rgba(255, 20, 147, 0.2));
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 0; }
+    15% { opacity: 0.85; }
+    85% { opacity: 0.85; }
+    100% { transform: translateY(-15vh) rotate(360deg) scale(1.1); opacity: 0; }
+  }
+
+  .ticket {
+    background: var(--card);
+    width: 100%;
+    max-width: 390px;
+    border-radius: 28px;
+    border: 3px solid #fff;
+    box-shadow: 0 25px 50px rgba(214, 51, 132, 0.35), 0 0 0 6px rgba(255, 105, 180, 0.25);
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    animation: popIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .header {
+    background: linear-gradient(135deg, #ff1493, #ff69b4);
+    color: #fff;
+    padding: 22px 18px;
+    text-align: center;
+    position: relative;
+    border-bottom: 3px solid #fff;
+  }
+  .kitty-ears { font-size: 26px; margin-bottom: 4px; letter-spacing: 6px; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.28);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 1.15;
+    text-shadow: 0 2px 10px rgba(180, 0, 90, 0.3);
+  }
+  .route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 2px dashed #f3b8d1;
+    position: relative;
+    background: #fff;
+  }
+  .route::before, .route::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    width: 24px;
+    height: 24px;
+    background: #ff8fb1;
+    border-radius: 50%;
+  }
+  .route::before { left: -12px; }
+  .route::after { right: -12px; }
+  .city { text-align: left; }
+  .city.right { text-align: right; }
+  .code { font-size: 24px; font-weight: 800; color: var(--pink-dark); letter-spacing: 1px; }
+  .name { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .plane { font-size: 18px; color: var(--pink-main); font-weight: bold; }
+
+  .details {
+    padding: 20px 20px 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .item {
+    background: #fff0f6;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid #ffd6e7;
+  }
+  .item label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .item span { font-size: 13px; font-weight: 800; color: var(--text); }
+  .message {
+    padding: 4px 20px 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #4a2c3a;
+    text-align: center;
+  }
+
+  .actions {
+    padding: 0 20px 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+  button {
+    border: none;
+    border-radius: 16px;
+    padding: 15px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-yes {
+    flex: 1;
+    background: linear-gradient(135deg, #ff1493, #ff5ca8);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(255, 20, 147, 0.35);
+    border: 2px solid #fff;
+  }
+  .btn-yes:active { transform: scale(0.97); }
+  
+  .btn-no {
+    flex: 1;
+    background: #fff;
+    color: var(--muted);
+    border: 2px solid #f3b8d1;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    z-index: 999;
+    transition: left 0.2s ease-out, top 0.2s ease-out;
+  }
+
+  .step-box {
+    display: none;
+    padding: 0 20px 24px;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step-box h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin-bottom: 14px;
+  }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choices.row { flex-direction: row; }
+  .btn-choice {
+    flex: 1;
+    width: 100%;
+    background: linear-gradient(135deg, #ff1493, #ff69b4);
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 8px 18px rgba(255, 20, 147, 0.28);
+    font-size: 15px;
+  }
+  .btn-choice.alt { background: linear-gradient(135deg, #ff758c, #ff7eb3); }
+  .btn-choice.money {
+    background: linear-gradient(135deg, #2e8b57, #3cb371);
+    box-shadow: 0 8px 18px rgba(46, 139, 87, 0.28);
+  }
+
+  .stamp {
+    display: none;
+    position: absolute;
+    top: 130px;
+    right: 18px;
+    border: 3px solid var(--money);
+    color: var(--money);
+    font-weight: 800;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    transform: rotate(-14deg);
+    letter-spacing: 1.5px;
+    background: rgba(255, 255, 255, 0.95);
+    z-index: 5;
+    animation: stampIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes stampIn {
+    from { transform: scale(2.2) rotate(-14deg); opacity: 0; }
+    to { transform: scale(1) rotate(-14deg); opacity: 1; }
+  }
+  .final-card {
+    display: none;
+    background: linear-gradient(135deg, #fff0f6, #e8f8f0);
+    border: 2px solid #ffadd2;
+    margin: 0 20px 22px;
+    padding: 16px;
+    border-radius: 18px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+  }
+  .final-card strong { color: var(--pink-dark); display: block; font-size: 15px; margin-bottom: 6px; }
+  .copy-btn {
+    margin-top: 12px;
+    width: 100%;
+    background: #111;
+    color: #fff;
+    font-size: 13px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-pattern" id="bgPattern"></div>
+
+<div class="ticket">
+  <div class="header">
+    <div class="kitty-ears">🐱🎀💸</div>
+    <div class="badge">Rich & Cute • VIP Pass</div>
+    <h1>Поездка в Смоленск</h1>
+  </div>
+
+  <div class="route">
+    <div class="city">
+      <div class="code">VTB</div>
+      <div class="name">Витебск</div>
+    </div>
+    <div class="plane">🎀 ── 💸 ── 🎀</div>
+    <div class="city right">
+      <div class="code">LNX</div>
+      <div class="name">Смоленск</div>
+    </div>
+  </div>
+
+  <div class="stamp" id="stamp">ОПЛАЧЕНО 💸</div>
+
+  <div class="details">
+    <div class="item">
+      <label>День выезда</label>
+      <span>Среда 🗓️</span>
+    </div>
+    <div class="item">
+      <label>Вайб поездки</label>
+      <span>Hello Kitty & Luxury</span>
+    </div>
+    <div class="item">
+      <label>Бюджет</label>
+      <span>Всё включено 💵</span>
+    </div>
+    <div class="item">
+      <label>Статус</label>
+      <span>VIP Персона 🎀</span>
+    </div>
+  </div>
+
+  <div class="message" id="msg">
+    Никаких забот и лишних мыслей — только красивая поездка в Смоленск, вкусная еда и максимальный комфорт. Поехали? 💖
+  </div>
+
+  <!-- Шаг 1 -->
+  <div class="actions" id="stepOne">
+    <button class="btn-yes" onclick="goStepTwo()">Да 💖</button>
+    <button class="btn-no" id="noBtn" onmouseover="runAway()" ontouchstart="runAway(event)" onclick="runAway(event)">Нет</button>
+  </div>
+
+  <!-- Шаг 2 -->
+  <div class="step-box" id="stepTwo">
+    <h2>Куда ты хочешь сходить? 🎀</h2>
+    <div class="choices">
+      <button class="btn-choice" onclick="goStepThree('Вкус очка 🍔')">Вкус очка 🍔</button>
+      <button class="btn-choice alt" onclick="goStepThree('Модная кафешка 🥂')">Модная кафешка 🥂</button>
+    </div>
+  </div>
+
+  <!-- Шаг 3 -->
+  <div class="step-box" id="stepThree">
+    <h2>Кто оплачивает поездку? 💸</h2>
+    <div class="choices row">
+      <button class="btn-choice money" onclick="goStepFour()">Захар 💸</button>
+      <button class="btn-choice money" onclick="goStepFour()">Захар 👑</button>
+    </div>
+  </div>
+
+  <!-- Шаг 4 -->
+  <div class="step-box" id="stepFour">
+    <h2>Когда едем? 🗓️</h2>
+    <div class="choices">
+      <button class="btn-choice" onclick="finishInvite()">Среда 🎀</button>
+    </div>
+  </div>
+
+  <!-- Финал -->
+  <div class="final-card" id="finalCard"></div>
+</div>
+
+<script>
+  let selectedPlace = '';
+
+  const bg = document.getElementById('bgPattern');
+  const icons = ['🎀', '💸', '🐱', '💵', '💖', '💲', '🌸', '✨'];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'floater';
+    el.innerText = icons[i % icons.length];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (22 + Math.random() * 18) + 'px';
+    el.style.animationDuration = (7 + Math.random() * 9) + 's';
+    el.style.animationDelay = (-Math.random() * 15) + 's';
+    bg.appendChild(el);
+  }
+
+  function runAway(e) {
+    if (e) e.preventDefault();
+    const btn = document.getElementById('noBtn');
+    if (btn.parentElement !== document.body) {
+      const rect = btn.getBoundingClientRect();
+      btn.style.position = 'fixed';
+      btn.style.left = rect.left + 'px';
+      btn.style.top = rect.top + 'px';
+      btn.style.width = rect.width + 'px';
+      document.body.appendChild(btn);
+    }
+
+    const padding = 20;
+    const maxX = window.innerWidth - btn.offsetWidth - padding;
+    const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+    const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+    const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+    btn.style.left = randomX + 'px';
+    btn.style.top = randomY + 'px';
+  }
+
+  function goStepTwo() {
+    const noBtn = document.getElementById('noBtn');
+    if (noBtn) noBtn.style.display = 'none';
+
+    confetti({
+      particleCount: 80,
+      spread: 65,
+      origin: { y: 0.6 },
+      colors: ['#ff1493', '#ff69b4', '#ffffff', '#ffd700']
+    });
+
+    document.getElementById('stepOne').style.display = 'none';
+    document.getElementById('msg').style.display = 'none';
+    document.getElementById('stepTwo').style.display = 'block';
+  }
+
+  function goStepThree(place) {
+    selectedPlace = place;
+    document.getElementById('stepTwo').style.display = 'none';
+    document.getElementById('stepThree').style.display = 'block';
+  }
+
+  function goStepFour() {
+    document.getElementById('stepThree').style.display = 'none';
+    document.getElementById('stepFour').style.display = 'block';
+  }
+
+  function finishInvite() {
+    confetti({
+      particleCount: 160,
+      spread: 95,
+      origin: { y: 0.6 },
+      colors: ['#ff1493', '#ff69b4', '#ffffff', '#2e8b57', '#ffd700']
+    });
+
+    document.getElementById('stamp').style.display = 'block';
+    document.getElementById('stepFour').style.display = 'none';
+
+    const finalCard = document.getElementById('finalCard');
+    finalCard.style.display = 'block';
+    finalCard.innerHTML = `
+      <strong>🎀 VIP-поездка утверждена!</strong>
+      Направление: <b>Смоленск</b><br>
+      День выезда: <b>Среда 🗓️</b><br>
+      Локация: <b>${selectedPlace}</b><br>
+      Спонсор: <b>Захар 💸</b><br><br>
+      Собирайся, всё оплачено 💖✨
+      <button class="copy-btn" id="copyBtn" onclick="copyAnswer()">Скопировать ответ для Захара 📋</button>
+    `;
+  }
+
+  function copyAnswer() {
+    const text = `Я согласна! 🎀 Едем в Смоленск в среду 🗓️\nЛокация: ${selectedPlace}\nОплачивает: Захар 💸`;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.innerText = 'Скопировано! Вставь в чат TikTok ✅';
+      btn.style.background = '#2e8b57';
+    });
+  }
+</script>
+
+</body>
+</html>
